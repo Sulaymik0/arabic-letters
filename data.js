@@ -29,7 +29,7 @@ const LETTERS = [
   { letter: "م", name: "Мим", sound: "sounds/24.wav", joinsNext: true },
   { letter: "ن", name: "Нун", sound: "sounds/25.wav", joinsNext: true },
   { letter: "ه", name: "Ха лёгкая", sound: "sounds/26.wav", joinsNext: true },
-  { letter: "و", name: "Вав", sound: "sounds/27.wav", joinsNext: false },
+  { letter: "و", name: "Уау", sound: "sounds/27.wav", joinsNext: false },
   { letter: "ي", name: "Йа", sound: "sounds/28.wav", joinsNext: true },
 ];
 
