@@ -220,7 +220,7 @@ function finishRound() {
   $("score").textContent = `Верно ${right} из ${asked}`;
   $("result-note").hidden = !isNewLesson;
   $("result-note").textContent = lesson === LESSON_COUNT
-    ? "Все уроки пройдены. Открыты слова!"
+    ? "Все уроки пройдены!"
     : `Открыт урок ${lesson + 1}.`;
   $("congrats").hidden = kind !== "lesson";
   $("mistakes-title").textContent = mistakes.length ? "Стоит повторить:" : "Ошибок нет";
