@@ -201,7 +201,7 @@ h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
 h2 { margin: 0; font-size: 1.5rem; color: var(--clay); outline: none; }
 h3 { align-self: flex-start; margin: 20px 0 0; font-size: 1.0625rem; }
 .list-panel { justify-content: flex-start; padding: 20px 16px; }
-.list-panel p { margin: 8px 0 0; color: var(--muted); line-height: 1.4; text-align: center; }
+.list-panel p, .locked p { margin: 8px 0 0; color: var(--muted); line-height: 1.4; text-align: center; }
 .list-panel .result-note { color: var(--green); font-weight: 600; }
 .list-panel .save-warning { color: var(--red); }
 
