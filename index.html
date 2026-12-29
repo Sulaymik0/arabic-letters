@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5d7a6b">
+  <title>Арабский с букв</title>
+  <meta name="claude:search" content="Приложение для начинающих учить арабский: карточки 28 букв с их видами, уроки с вопросами, 50 полезных слов с произношением и звуком, упражнение «Пропущенная буква», прогресс и повторение трудных букв. Арабский алфавит, флеш-карточки, учебная игра. Спокойные песочные цвета, фон с мечетью.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Арабский с букв</h1>
+      <div class="modes" role="group" aria-label="Режим">
+        <button id="mode-cards" type="button" aria-pressed="true">Карточки</button>
+        <button id="mode-quiz" type="button" aria-pressed="false">Проверка</button>
+        <button id="mode-words" type="button" aria-pressed="false">Слова</button>
+        <button id="mode-progress" type="button" aria-pressed="false">Прогресс</button>
+      </div>
+      <div id="progress-row" class="progress-row">
+        <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+        <p id="counter" class="counter"></p>
+      </div>
+    </header>
+
+    <section id="cards-screen" class="screen">
+      <div class="card-wrap">
+        <button id="card" class="card" type="button" aria-expanded="false">
+          <span id="letter" class="letter" lang="ar" dir="rtl"></span>
+          <span id="hint" class="hint">Нажмите, чтобы открыть</span>
+          <span id="answer" class="answer">
+            <span id="name" class="name"></span>
+            <span id="forms" class="forms"></span>
+          </span>
+        </button>
+        <button id="card-sound" class="round-button sound" type="button" aria-label="Слушать букву">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav" aria-label="Листание карточек">
+        <button id="prev" type="button">Назад</button>
+        <button id="next" type="button">Вперёд</button>
+      </nav>
+    </section>
+
+    <section id="lessons-screen" class="screen" hidden>
+      <div class="panel list-panel">
+        <h2>Уроки</h2>
+        <div id="lessons" class="lessons"></div>
+      </div>
+      <button id="open-hard" class="primary" type="button">Повторить трудные</button>
+      <button id="start-random" class="secondary" type="button">10 случайных букв</button>
+    </section>
+
+    <section id="lesson-screen" class="screen" hidden>
+      <div class="panel list-panel">
+        <h2 id="lesson-heading"></h2>
+        <p>Нажмите на букву, чтобы услышать её.</p>
+        <div id="lesson-tiles" class="tiles"></div>
+      </div>
+      <button id="start-lesson" class="primary" type="button">Начать вопросы</button>
+      <button id="lesson-back" class="secondary" type="button">К урокам</button>
+    </section>
+
+    <section id="hard-screen" class="screen" hidden>
+      <div class="panel list-panel">
+        <h2>Повторить трудные</h2>
+        <p id="hard-note"></p>
+        <ul id="hard-list" class="letter-list"></ul>
+      </div>
+      <button id="start-hard" class="primary" type="button">Начать повторение</button>
+      <button id="hard-back" class="secondary" type="button">К урокам</button>
+    </section>
+
+    <section id="quiz-screen" class="screen" hidden>
+      <div class="panel">
+        <button id="quiz-exit" class="round-button exit" type="button" aria-label="Выйти к урокам">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <span id="quiz-letter" class="letter" lang="ar" dir="rtl"></span>
+        <span id="quiz-forms" class="forms"></span>
+        <button id="quiz-sound" class="round-button sound" type="button" aria-label="Слушать букву">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></svg>
+        </button>
+      </div>
+      <div id="options" class="options" role="group" aria-label="Как называется буква?"></div>
+      <p id="quiz-status" class="sr-only" role="status"></p>
+      <button id="quiz-next" class="primary" type="button">Дальше</button>
+    </section>
+
+    <section id="result-screen" class="screen" hidden>
+      <div class="panel list-panel">
+        <div id="congrats" class="congrats" tabindex="-1">
+          <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><rect x="10" y="10" width="28" height="28"/><rect x="10" y="10" width="28" height="28" transform="rotate(45 24 24)"/></svg>
+          <p>Ма Ша Аллах, вы прошли урок. Поздравляем.</p>
+        </div>
+        <h2 id="score" tabindex="-1"></h2>
+        <p id="result-note" class="result-note"></p>
+        <p id="mistakes-title"></p>
+        <ul id="mistakes" class="letter-list"></ul>
+      </div>
+      <button id="retry" class="primary" type="button">Повторить ошибки</button>
+      <button id="result-back" class="secondary" type="button">К урокам</button>
+    </section>
+
+    <section id="words-locked-screen" class="screen" hidden>
+      <div class="panel locked">
+        <h2>Слова</h2>
+        <p>Откроются после седьмого урока.</p>
+        <p id="words-left"></p>
+      </div>
+      <button id="words-to-lessons" class="primary" type="button">К урокам</button>
+    </section>
+
+    <section id="words-screen" class="screen" hidden>
+      <div class="card-wrap">
+        <button id="word-card" class="card" type="button" aria-expanded="false">
+          <span id="word" class="word" lang="ar" dir="rtl"></span>
+          <span id="word-letters" class="word-letters" lang="ar" dir="rtl"></span>
+          <span class="hint">Нажмите, чтобы открыть</span>
+          <span class="answer"><span id="reading" class="reading"></span><span id="translation" class="name"></span></span>
+        </button>
+        <button id="word-sound" class="round-button sound" type="button" aria-label="Слушать слово">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></svg>
+        </button>
+      </div>
+      <nav class="nav" aria-label="Листание слов">
+        <button id="word-prev" type="button">Назад</button>
+        <button id="word-next" class="primary" type="button">Вперёд</button>
+      </nav>
+      <button id="open-gap" class="secondary" type="button">Упражнение «Пропущенная буква»</button>
+    </section>
+
+    <section id="gap-screen" class="screen" hidden>
+      <div class="panel">
+        <button id="gap-exit" class="round-button exit" type="button" aria-label="Выйти к словам">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <span id="gap-word" class="word" lang="ar" dir="rtl"></span>
+        <span id="gap-reading" class="reading"></span>
+        <span id="gap-translation" class="name"></span>
+        <button id="gap-sound" class="round-button sound" type="button" aria-label="Слушать слово">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></svg>
+        </button>
+      </div>
+      <div id="gap-options" class="options" role="group" aria-label="Какая буква пропущена?"></div>
+      <p id="gap-status" class="sr-only" role="status"></p>
+      <button id="gap-next" class="primary" type="button">Дальше</button>
+    </section>
+
+    <section id="gap-result-screen" class="screen" hidden>
+      <div class="panel list-panel">
+        <h2 id="gap-score" tabindex="-1"></h2>
+        <p id="gap-mistakes-title"></p>
+        <ul id="gap-mistakes" class="letter-list"></ul>
+      </div>
+      <button id="gap-retry" class="primary" type="button">Повторить ошибки</button>
+      <button id="gap-again" class="secondary" type="button">Ещё 10 слов</button>
+      <button id="gap-back" class="secondary" type="button">К словам</button>
+    </section>
+
+    <section id="stats-screen" class="screen" hidden>
+      <div class="panel list-panel">
+        <h2>Прогресс</h2>
+        <dl class="stats">
+          <div><dt>Выучено букв</dt><dd id="stat-learned"></dd></div>
+          <div><dt>Трудных</dt><dd id="stat-hard"></dd></div>
+          <div><dt>Дней подряд</dt><dd id="stat-days"></dd></div>
+        </dl>
+        <p>Буква выучена, если на неё три раза подряд ответили верно. День засчитывается, если вы ответили хотя бы на один вопрос.</p>
+        <p id="save-warning" class="save-warning">На этом устройстве прогресс не сохраняется: браузер закрыл доступ к памяти.</p>
+        <h3 id="stats-hard-title"></h3>
+        <ul id="stats-hard-list" class="letter-list"></ul>
+      </div>
+      <button id="stats-hard" class="primary" type="button">Повторить трудные</button>
+      <button id="reset" class="secondary" type="button">Начать заново</button>
+    </section>
+
+    <dialog id="reset-dialog" class="dialog" aria-labelledby="reset-title">
+      <h2 id="reset-title">Начать заново?</h2>
+      <p>Сотрутся пройденные уроки, выученные и трудные буквы и дни подряд. Вернуть их не получится.</p>
+      <div class="dialog-buttons">
+        <button id="reset-cancel" class="secondary" type="button">Отмена</button>
+        <button id="reset-confirm" class="primary" type="button">Стереть</button>
+      </div>
+    </dialog>
+    <p id="notice" class="notice" role="status"></p>
+  </main>
+  <script src="data.js"></script>
+  <script src="progress.js"></script>
+  <script src="app.js"></script>
+  <script src="round.js"></script>
+  <script src="quiz.js"></script>
+  <script src="words.js"></script>
+  <script src="gap.js"></script>
+  <script src="stats.js"></script>
+  <script src="sound.js"></script>
+  <script src="sync.js"></script>
+</body>
+</html>

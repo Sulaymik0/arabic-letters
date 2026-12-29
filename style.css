@@ -1,0 +1,303 @@
+:root {
+  --sand: #eadcc3;
+  --paper: #faf4e8;
+  --paper-glass: rgba(250, 244, 232, .9);
+  --line: #d3bf9c;
+  --ink: #3b2d1f;
+  --muted: #6d5940;
+  --clay: #8f4f2b;
+  --green: #3f6138;
+  --green-bg: #e3ead3;
+  --red: #8c2f23;
+  --red-bg: #f3ddd2;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+
+[lang="ar"] {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Segoe UI", Tahoma, serif;
+}
+
+/* Фон отдельным слоем: background-attachment: fixed плохо работает на iPhone. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--sand) url("background.webp") center 78% / cover no-repeat;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+}
+
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 20px; background: var(--paper-glass); }
+h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+.counter { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.modes { display: flex; width: 100%; padding: 4px; border-radius: 14px; background: var(--line); }
+.modes button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: .9375rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+.modes button[aria-pressed="true"] { background: var(--paper); font-weight: 600; }
+
+.screen { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+.progress-row { display: flex; align-items: center; gap: 12px; width: 100%; }
+.progress { flex: 1; height: 8px; border: 1px solid var(--paper); border-radius: 4px; background: var(--line); overflow: hidden; }
+#bar { height: 100%; background: var(--clay); transition: width .25s; }
+
+.card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px 12px 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--paper-glass);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card-wrap { position: relative; flex: 1; display: flex; }
+
+.round-button {
+  position: absolute;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--clay);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--clay);
+  cursor: pointer;
+}
+.sound { right: 12px; }
+.exit { left: 12px; }
+/* В проверке звук подсказал бы ответ, поэтому кнопка появляется после выбора. */
+.panel .sound { visibility: hidden; }
+.answered .panel .sound { visibility: visible; }
+
+.notice {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 88px;
+  max-width: 448px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.4;
+}
+.notice:empty { padding: 0; }
+
+.letter { font-size: clamp(5rem, 20vh, 10rem); line-height: 1.5; }
+
+/* Место под ответ занято всегда, поэтому буква не прыгает при открытии. */
+.answer { width: 100%; visibility: hidden; opacity: 0; transition: opacity .25s; }
+.card[aria-expanded="true"] .answer { visibility: visible; opacity: 1; }
+.card[aria-expanded="true"] .hint { visibility: hidden; }
+
+.hint { position: absolute; bottom: 24px; left: 16px; right: 16px; color: var(--muted); }
+
+.name { display: block; margin-bottom: 16px; font-size: 1.75rem; font-weight: 600; color: var(--clay); }
+
+/* Виды идут справа налево, как в арабском слове: начальный справа. */
+.forms { display: flex; direction: rtl; justify-content: center; border-top: 1px solid var(--line); padding-top: 8px; }
+.form { flex: 1; max-width: 140px; display: flex; flex-direction: column; align-items: center; }
+.form [lang="ar"] { font-size: 3.25rem; line-height: 1.6; }
+.form-label { font-size: .9375rem; color: var(--muted); }
+
+.nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nav button, .primary, .secondary {
+  min-height: 56px;
+  border: 1px solid var(--clay);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--clay);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+#next, .primary, .nav .primary { background: var(--clay); color: #fff; }
+.nav button:disabled, #next:disabled, .primary:disabled { border-color: var(--line); background: var(--sand); color: var(--muted); cursor: default; }
+
+.panel {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--paper-glass);
+}
+
+/* Виды появляются после ответа, место под них занято заранее. */
+.panel .letter { font-size: clamp(5rem, 15vh, 10rem); line-height: 1.4; }
+.panel .forms { width: 100%; visibility: hidden; }
+.answered .panel .forms { visibility: visible; }
+.panel .form [lang="ar"] { font-size: 2.25rem; line-height: 1.6; }
+
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 4px 8px;
+  border: 1px solid var(--clay);
+  border-radius: 16px;
+  background: var(--paper);
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.option:disabled { color: var(--muted); border-color: var(--line); cursor: default; }
+.option.right { color: var(--green); border-color: var(--green); background: var(--green-bg); }
+.option.wrong { color: var(--red); border-color: var(--red); background: var(--red-bg); }
+.option-note { font-size: .8125rem; font-weight: 400; }
+.option-note:empty { display: none; }
+
+h2 { margin: 0; font-size: 1.5rem; color: var(--clay); outline: none; }
+h3 { align-self: flex-start; margin: 20px 0 0; font-size: 1.0625rem; }
+.list-panel { justify-content: flex-start; padding: 20px 16px; }
+.list-panel p, .locked p { margin: 8px 0 0; color: var(--muted); line-height: 1.4; text-align: center; }
+.list-panel .result-note { color: var(--green); font-weight: 600; }
+.list-panel .save-warning { color: var(--red); }
+
+.congrats { margin-bottom: 16px; text-align: center; outline: none; }
+.congrats svg { fill: #d9a441; }
+.list-panel .congrats p { margin-top: 8px; font-size: 1.375rem; font-weight: 600; color: var(--clay); }
+
+.lessons { width: 100%; margin-top: 12px; }
+.lesson-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 4px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.lesson-title { font-weight: 600; }
+.lesson-title small { display: block; font-size: .875rem; font-weight: 400; color: var(--muted); }
+.lesson-letters { display: flex; gap: 14px; font-size: 1.625rem; line-height: 1.8; }
+.lesson-row:disabled { cursor: default; color: var(--muted); }
+.lesson-row:disabled .lesson-letters { opacity: .55; }
+
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 16px; }
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  cursor: pointer;
+}
+.tile [lang="ar"] { font-size: 3rem; line-height: 1.6; }
+.tile-name { font-weight: 600; color: var(--clay); }
+
+.reading { display: block; margin-bottom: 4px; font-size: 1.25rem; }
+
+.word { font-size: clamp(4rem, min(15vh, 21vw), 7rem); line-height: 1.6; }
+.word-letters { display: flex; justify-content: center; gap: 20px; margin-bottom: 16px; padding-bottom: 8px; font-size: 2.25rem; line-height: 1.7; color: var(--clay); }
+
+/* Пропуск внутри слова: пустая рамка на строке. */
+.gap { display: inline-block; width: .62em; height: .62em; margin: 0 .06em; border: 2px dashed var(--clay); border-radius: .12em; vertical-align: -.08em; }
+#gap-screen .panel { padding-top: 48px; }
+#gap-word { font-size: clamp(3rem, min(13vh, 18vw), 6rem); white-space: nowrap; }
+.gap-option { min-height: 78px; }
+.gap-option [lang="ar"] { font-size: 1.875rem; font-weight: 400; line-height: 1.6; }
+.letter-list li .gap-row-word { flex-basis: 112px; font-size: 1.75rem; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin: 16px 0 8px; text-align: center; }
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats dt { font-size: .875rem; color: var(--muted); }
+.stats dd { margin: 0; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.dialog { max-width: 400px; width: calc(100% - 32px); padding: 24px 20px 20px; border: 0; border-radius: 24px; background: var(--paper); color: var(--ink); }
+.dialog::backdrop { background: rgba(59, 45, 31, .6); }
+.dialog p { line-height: 1.45; }
+.dialog-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.letter-list { width: 100%; margin: 16px 0 0; padding: 0; list-style: none; }
+.letter-list li { display: flex; align-items: center; gap: 16px; border-top: 1px solid var(--line); }
+.letter-list [lang="ar"] { flex: 0 0 72px; text-align: center; font-size: 2.25rem; line-height: 1.8; }
+.letter-list strong, .letter-list small { display: block; }
+.letter-list small { font-size: .9375rem; color: var(--muted); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Невысокий экран: заголовок остаётся только для программ чтения с экрана. */
+@media (max-height: 660px) {
+  .app { gap: 10px; padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .screen { gap: 10px; }
+  .top { gap: 6px; padding: 6px 8px; }
+  .modes { padding: 2px; }
+  #open-gap { min-height: 44px; }
+  .word { font-size: 3.5rem; }
+  .word-letters { margin-bottom: 8px; }
+  #gap-screen .panel { padding-top: 8px; }
+  #gap-word { font-size: 2.75rem; }
+  .gap-option { min-height: 68px; }
+  .gap-option [lang="ar"] { font-size: 1.625rem; line-height: 1.5; }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
